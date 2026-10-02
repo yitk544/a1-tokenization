@@ -46,3 +46,25 @@ for name in ["char", "bpe_2000", "bpe_10000"]:
         tok_per_sent = n_tokens / len(sentences)
         char_per_tok = n_chars / n_tokens
         print(name, lang, vocab_sizes[name], n_tokens, round(tok_per_sent, 1), round(char_per_tok, 2))
+
+
+def bpe_pieces(tokenizer, text):
+    pieces = []
+    for i in tokenizer.encode(text).ids:
+        pieces.append(tokenizer.decode([i]))
+    return pieces
+
+
+examples = {
+    "en": "He wrote many books about political scandals in France.",
+    "tr": "İvan çar ilan edildikten sonra, Anastasia ilk Rus Çariçesi oldu.",
+    "zh": "贴上邮票意味着为运送邮件缴纳了事先规定好的邮资。",
+}
+
+for lang in ["en", "tr", "zh"]:
+    text = examples[lang]
+    print()
+    print(lang, text)
+    print("char:", list(text))
+    print("bpe_2000:", bpe_pieces(bpe_small, text))
+    print("bpe_10000:", bpe_pieces(bpe_large, text))
