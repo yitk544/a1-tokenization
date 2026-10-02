@@ -1,3 +1,4 @@
+import json
 DATA = "/srv/data/lt2326-h26/a1"
 
 chars = set()
@@ -45,3 +46,7 @@ example = "Merhaba dünya! 你好世界"
 ids = encode(example)
 print(ids)
 print(decode(ids))
+
+with open("char_vocab.json", "w", encoding="utf-8") as f:
+    json.dump(id_to_char, f, ensure_ascii=False)
+print("saved char_vocab.json")
