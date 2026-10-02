@@ -29,4 +29,20 @@ def count_tokens(name, text):
     else:
         return len(bpe_large.encode(text).ids)
 
+vocab_sizes = {"char": len(id_to_char), "bpe_2000": 2000, "bpe_10000": 10000}
 
+print("tokenizer  lang  vocab  tokens  tok/sent  char/tok")
+for name in ["char", "bpe_2000", "bpe_10000"]:
+    for lang in ["en", "tr", "zh"]:
+        with open(f"/srv/data/lt2326-h26/a1/valid/{lang}.txt", encoding="utf-8") as f:
+            sentences = f.read().splitlines()
+
+        n_tokens = 0
+        n_chars = 0
+        for sent in sentences:
+            n_tokens = n_tokens + count_tokens(name, sent)
+            n_chars = n_chars + len(sent)
+
+        tok_per_sent = n_tokens / len(sentences)
+        char_per_tok = n_chars / n_tokens
+        print(name, lang, vocab_sizes[name], n_tokens, round(tok_per_sent, 1), round(char_per_tok, 2))
