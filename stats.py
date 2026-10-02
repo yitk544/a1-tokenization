@@ -21,8 +21,12 @@ def char_encode(text):
 bpe_small = Tokenizer.from_file("bpe_2000.json")
 bpe_large = Tokenizer.from_file("bpe_10000.json")
 
-print(len(id_to_char))
+def count_tokens(name, text):
+    if name == "char":
+        return len(char_encode(text))
+    elif name == "bpe_2000":
+        return len(bpe_small.encode(text).ids)
+    else:
+        return len(bpe_large.encode(text).ids)
 
-print(char_encode("猫叫"))
-print(bpe_small.encode("猫叫").ids)
-print(bpe_large.encode("猫叫").ids)
+
