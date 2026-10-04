@@ -20,3 +20,17 @@ print(pos_vectors.shape)
 
 h = vectors + pos_vectors
 print(h.shape)
+
+layer = nn.TransformerEncoderLayer(
+    d_model=256,
+    nhead=4,
+    dim_feedforward=1024,
+    dropout=0.1,
+    batch_first=True,
+    norm_first=True,
+)
+mask = nn.Transformer.generate_square_subsequent_mask(3)
+print(mask)
+
+out = layer(h, src_mask=mask, is_causal=True)
+print(out.shape)
