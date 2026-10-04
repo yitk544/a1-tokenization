@@ -28,6 +28,17 @@ class TransformerLM(nn.Module):
         return self.output(h)
 
 
-model = TransformerLM(2000)
-ids = torch.tensor([[5, 17, 300]])
-print(model(ids).shape)
+def count_params(module):
+    total = 0
+    for p in module.parameters():
+        total = total + p.numel()
+    return total
+
+
+if __name__ == "__main__":
+    for name, vocab_size in [("char", 9444), ("bpe_2000", 2001), ("bpe_10000", 10001)]:
+        model = TransformerLM(vocab_size)
+        print(name, vocab_size)
+        print("  total:", count_params(model))
+        print("  input embedding:", count_params(model.token_emb))
+        print("  output layer:", count_params(model.output))
