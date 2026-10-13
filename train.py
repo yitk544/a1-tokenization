@@ -35,5 +35,18 @@ def encode(text):
 eos = vocab_size
 vocab_size = vocab_size + 1
 
+def load(split):
+    ids = []
+    for lang in ["en", "tr", "zh"]:
+        with open(f"{DATA}/{split}/{lang}.txt", encoding="utf-8") as f:
+            for line in f:
+                ids.extend(encode(line.rstrip("\n")))
+                ids.append(eos)
+    return torch.tensor(ids)
+
+
+train_ids = load("train")
+valid_ids = load("valid")
 print("tokenizer:", name, "vocab size:", vocab_size)
-print(encode("The cat is here."))
+print("train tokens:", len(train_ids))
+print("valid tokens:", len(valid_ids))
