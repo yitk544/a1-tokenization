@@ -2,6 +2,7 @@ import json
 import sys
 import torch
 from tokenizers import Tokenizer
+import random
 
 DATA = "/srv/data/lt2326-h26/a1"
 
@@ -50,3 +51,23 @@ valid_ids = load("valid")
 print("tokenizer:", name, "vocab size:", vocab_size)
 print("train tokens:", len(train_ids))
 print("valid tokens:", len(valid_ids))
+
+context_len = 256
+batch_size = 32
+
+
+def get_batch(data):
+    x_list = []
+    y_list = []
+    for b in range(batch_size):
+        start = random.randint(0, len(data) - context_len - 1)
+        x_list.append(data[start : start + context_len])
+        y_list.append(data[start + 1 : start + context_len + 1])
+    return torch.stack(x_list), torch.stack(y_list)
+
+
+x, y = get_batch(train_ids)
+print("x shape:", x.shape)
+print("y shape:", y.shape)
+print("x first 8:", x[0][:8])
+print("y first 8:", y[0][:8])
