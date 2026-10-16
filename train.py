@@ -1,8 +1,10 @@
 import json
 import sys
-import torch
-from tokenizers import Tokenizer
 import random
+import torch
+import torch.nn.functional as F
+from tokenizers import Tokenizer
+from model import TransformerLM
 
 DATA = "/srv/data/lt2326-h26/a1"
 
@@ -66,8 +68,16 @@ def get_batch(data):
     return torch.stack(x_list), torch.stack(y_list)
 
 
+device = "cuda"
+
+model = TransformerLM(vocab_size).to(device)
+
 x, y = get_batch(train_ids)
-print("x shape:", x.shape)
-print("y shape:", y.shape)
-print("x first 8:", x[0][:8])
-print("y first 8:", y[0][:8])
+x = x.to(device)
+y = y.to(device)
+
+logits = model(x)
+print("logits shape:", logits.shape)
+
+loss = F.cross_entropy(logits.reshape(-1, vocab_size), y.reshape(-1))
+print("loss before training:", loss.item())
