@@ -72,12 +72,19 @@ device = "cuda"
 
 model = TransformerLM(vocab_size).to(device)
 
-x, y = get_batch(train_ids)
-x = x.to(device)
-y = y.to(device)
+optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
 
-logits = model(x)
-print("logits shape:", logits.shape)
+for step in range(501):
+    x, y = get_batch(train_ids)
+    x = x.to(device)
+    y = y.to(device)
 
-loss = F.cross_entropy(logits.reshape(-1, vocab_size), y.reshape(-1))
-print("loss before training:", loss.item())
+    logits = model(x)
+    loss = F.cross_entropy(logits.reshape(-1, vocab_size), y.reshape(-1))
+
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+
+    if step % 50 == 0:
+        print("step", step, "loss", round(loss.item(), 3))
