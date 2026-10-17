@@ -10,6 +10,8 @@ DATA = "/srv/data/lt2326-h26/a1"
 
 # which tokenizer to use: char, bpe_2000 or bpe_10000
 name = sys.argv[1]
+torch.manual_seed(0)
+random.seed(0)
 
 # load the tokenizer
 if name == "char":
@@ -72,6 +74,20 @@ device = "cuda"
 
 model = TransformerLM(vocab_size).to(device)
 
+def valid_loss():
+    model.eval()
+    losses = []
+    with torch.no_grad():
+        for i in range(20):
+            x, y = get_batch(valid_ids)
+            x = x.to(device)
+            y = y.to(device)
+            logits = model(x)
+            loss = F.cross_entropy(logits.reshape(-1, vocab_size), y.reshape(-1))
+            losses.append(loss.item())
+    model.train()
+    return sum(losses) / len(losses)
+
 optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
 
 for step in range(501):
@@ -86,5 +102,5 @@ for step in range(501):
     loss.backward()
     optimizer.step()
 
-    if step % 50 == 0:
-        print("step", step, "loss", round(loss.item(), 3))
+    if step % 100 == 0:
+        print("step", step, "train loss", round(loss.item(), 3), "valid loss", round(valid_loss(), 3))
