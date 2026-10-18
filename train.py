@@ -89,6 +89,9 @@ def valid_loss():
     return sum(losses) / len(losses)
 
 optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
+steps = []
+train_losses = []
+valid_losses = []
 
 for step in range(501):
     x, y = get_batch(train_ids)
@@ -103,4 +106,18 @@ for step in range(501):
     optimizer.step()
 
     if step % 100 == 0:
-        print("step", step, "train loss", round(loss.item(), 3), "valid loss", round(valid_loss(), 3))
+        v = valid_loss()
+        steps.append(step)
+        train_losses.append(loss.item())
+        valid_losses.append(v)
+        print("step", step, "train loss", round(loss.item(), 3), "valid loss", round(v, 3))
+
+results = {
+    "tokenizer": name,
+    "steps": steps,
+    "train_loss": train_losses,
+    "valid_loss": valid_losses,
+}
+with open(f"losses_{name}.json", "w") as f:
+    json.dump(results, f)
+print("saved", f"losses_{name}.json")
