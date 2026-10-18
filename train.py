@@ -10,6 +10,7 @@ DATA = "/srv/data/lt2326-h26/a1"
 
 # which tokenizer to use: char, bpe_2000 or bpe_10000
 name = sys.argv[1]
+steps_total = int(sys.argv[2])
 torch.manual_seed(0)
 random.seed(0)
 
@@ -93,7 +94,7 @@ steps = []
 train_losses = []
 valid_losses = []
 
-for step in range(501):
+for step in range(steps_total + 1):
     x, y = get_batch(train_ids)
     x = x.to(device)
     y = y.to(device)
@@ -121,3 +122,7 @@ results = {
 with open(f"losses_{name}.json", "w") as f:
     json.dump(results, f)
 print("saved", f"losses_{name}.json")
+
+torch.save(model.state_dict(), f"model_{name}.pt")
+print("saved", f"model_{name}.pt")
+
