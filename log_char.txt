@@ -1,0 +1,57 @@
+nohup: ignoring input
+tokenizer: char vocab size: 9444
+train tokens: 8980877
+valid tokens: 1122747
+step 0 train loss 9.299 valid loss 8.704
+step 100 train loss 4.186 valid loss 3.78
+step 200 train loss 3.758 valid loss 3.674
+step 300 train loss 3.743 valid loss 3.65
+step 400 train loss 3.424 valid loss 3.575
+step 500 train loss 3.875 valid loss 3.602
+step 600 train loss 3.33 valid loss 3.492
+step 700 train loss 3.293 valid loss 3.441
+step 800 train loss 2.873 valid loss 3.362
+step 900 train loss 3.39 valid loss 3.317
+step 1000 train loss 2.873 valid loss 3.061
+step 1100 train loss 2.93 valid loss 3.142
+step 1200 train loss 3.335 valid loss 2.982
+step 1300 train loss 2.886 valid loss 2.894
+step 1400 train loss 2.861 valid loss 3.009
+step 1500 train loss 2.868 valid loss 2.894
+step 1600 train loss 2.501 valid loss 2.924
+step 1700 train loss 3.216 valid loss 2.927
+step 1800 train loss 3.107 valid loss 2.843
+step 1900 train loss 2.311 valid loss 2.86
+step 2000 train loss 3.275 valid loss 2.826
+step 2100 train loss 2.719 valid loss 2.781
+step 2200 train loss 3.195 valid loss 2.819
+step 2300 train loss 2.867 valid loss 2.78
+step 2400 train loss 2.859 valid loss 2.955
+step 2500 train loss 3.091 valid loss 2.797
+step 2600 train loss 2.643 valid loss 2.791
+step 2700 train loss 2.829 valid loss 2.827
+step 2800 train loss 2.903 valid loss 2.806
+step 2900 train loss 3.291 valid loss 2.788
+step 3000 train loss 2.57 valid loss 2.745
+step 3100 train loss 2.38 valid loss 2.773
+step 3200 train loss 2.501 valid loss 2.749
+step 3300 train loss 2.915 valid loss 2.756
+step 3400 train loss 3.116 valid loss 2.727
+step 3500 train loss 2.846 valid loss 2.632
+step 3600 train loss 2.696 valid loss 2.746
+step 3700 train loss 3.024 valid loss 2.759
+step 3800 train loss 2.778 valid loss 2.671
+step 3900 train loss 2.235 valid loss 2.654
+step 4000 train loss 3.072 valid loss 2.666
+step 4100 train loss 2.616 valid loss 2.7
+step 4200 train loss 2.509 valid loss 2.728
+step 4300 train loss 2.752 valid loss 2.681
+step 4400 train loss 2.771 valid loss 2.725
+step 4500 train loss 2.837 valid loss 2.6
+step 4600 train loss 2.407 valid loss 2.65
+step 4700 train loss 2.889 valid loss 2.646
+step 4800 train loss 2.649 valid loss 2.628
+step 4900 train loss 2.682 valid loss 2.621
+step 5000 train loss 2.897 valid loss 2.605
+saved losses_char.json
+saved model_char.pt
