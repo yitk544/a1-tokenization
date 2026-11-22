@@ -45,3 +45,34 @@ model.load_state_dict(torch.load(f"model_{name}.pt", map_location=device, weight
 model.eval()
 
 print("loaded", f"model_{name}.pt", "vocab size:", vocab_size)
+
+context_len = 256
+
+
+def eval_language(lang):
+    with open(f"{DATA}/test/{lang}.txt", encoding="utf-8") as f:
+        sentences = f.read().splitlines()
+
+    ids = []
+    n_chars = 0
+    for sent in sentences:
+        ids.extend(encode(sent))
+        ids.append(eos)
+        n_chars = n_chars + len(sent) + 1
+    ids = torch.tensor(ids)
+
+    total_loss = 0.0
+    with torch.no_grad():
+        for start in range(0, len(ids) - 1, context_len):
+            end = min(start + context_len, len(ids) - 1)
+            x = ids[start:end].unsqueeze(0).to(device)
+            y = ids[start + 1 : end + 1].to(device)
+            logits = model(x)
+            loss = F.cross_entropy(logits.reshape(-1, vocab_size), y, reduction="sum")
+            total_loss = total_loss + loss.item()
+    return total_loss, n_chars
+
+
+total_loss, n_chars = eval_language("en")
+bpc = total_loss / n_chars / math.log(2)
+print("en", "chars:", n_chars, "BPC:", round(bpc, 3))
