@@ -73,6 +73,14 @@ def eval_language(lang):
     return total_loss, n_chars
 
 
-total_loss, n_chars = eval_language("en")
-bpc = total_loss / n_chars / math.log(2)
-print("en", "chars:", n_chars, "BPC:", round(bpc, 3))
+all_loss = 0.0
+all_chars = 0
+for lang in ["en", "tr", "zh"]:
+    total_loss, n_chars = eval_language(lang)
+    bpc = total_loss / n_chars / math.log(2)
+    print(name, lang, "BPC:", round(bpc, 3))
+    all_loss = all_loss + total_loss
+    all_chars = all_chars + n_chars
+
+overall = all_loss / all_chars / math.log(2)
+print(name, "overall", "BPC:", round(overall, 3))
