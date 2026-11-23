@@ -18,6 +18,7 @@ for lang in langs:
 
 # put each token into a group
 groups = {"en": 0, "tr": 0, "zh": 0, "shared": 0, "unused": 0}
+examples = {"en": [], "tr": [], "zh": [], "shared": []}
 for i in range(vocab_size):
     total = counts["en"][i] + counts["tr"][i] + counts["zh"][i]
     if total == 0:
@@ -30,8 +31,17 @@ for i in range(vocab_size):
             best_lang = lang
 
     if counts[best_lang][i] / total >= 0.9:
-        groups[best_lang] = groups[best_lang] + 1
+        group = best_lang
     else:
-        groups["shared"] = groups["shared"] + 1
+        group = "shared"
+    groups[group] = groups[group] + 1
+    examples[group].append((total, bpe.decode([i])))
 
 print(name, groups)
+
+for group in examples:
+    examples[group].sort(reverse=True)
+    top = []
+    for count, token in examples[group][:15]:
+        top.append(token)
+    print(group, top)
