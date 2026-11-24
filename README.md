@@ -92,4 +92,3 @@ The output used in the report is saved in `error_examples_zh.txt`.
 | `evaluate.py` | test BPC |
 | `vocab_analysis.py` | vocabulary allocation |
 | `error_analysis.py`, `compare_sentences.py` | error analysis |
-| `play_loss.py` | small practice script for cross-entropy (not part of the experiment) |
